@@ -61,5 +61,9 @@ Add build, test and run commands here as each service gains them.
 - Whole stack: `docker compose up --build --wait` (needs `.env`, see `.env.example`),
   stop with `docker compose down`. Health: `localhost:8000/health` (orchestrator),
   `localhost:8080/health` (gateway).
-- Orchestrator tests: `cd orchestrator && uv run pytest`
-- Gateway tests: `cd gateway && cargo test`
+- Orchestrator, in `orchestrator/`: test `uv run pytest`, lint `uv run ruff check`,
+  format `uv run ruff format` (CI uses `--check`).
+- Gateway, in `gateway/`: test `cargo test`, lint
+  `cargo clippy --all-targets -- -D warnings`, format `cargo fmt` (CI uses `--check`).
+- CI (`.github/workflows/ci.yml`) runs all six with `--locked`. Both jobs are
+  required to merge into `main`. Run them locally before pushing.

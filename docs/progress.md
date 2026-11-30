@@ -2,14 +2,14 @@
 
 Status of each lesson in docs/lessons.md. Updated when a lesson ends.
 
-**Current lesson:** 2
+**Current lesson:** 3
 
 ## Phase 0: Foundations
 
 | # | Lesson | Status | Notes |
 |---|--------|--------|-------|
 | 1 | Repository skeleton | Done | Nov 26 to 27, 2026. Local PostgreSQL is 17; host port set by `POSTGRES_HOST_PORT` |
-| 2 | CI with GitHub Actions | Not started | |
+| 2 | CI with GitHub Actions | Done | Nov 27 to 30, 2026. Ruleset on `main` requires `orchestrator` and `gateway` checks; proof in pull request 4 (closed) |
 | 3 | Terraform: dev project, Cloud Run | Not started | |
 | 4 | Database v1 and row-level security | Not started | |
 | 5 | Tracing across Python and Rust | Not started | |

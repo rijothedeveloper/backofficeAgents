@@ -47,4 +47,10 @@ mod tests {
         let response = app().oneshot(request).await.unwrap();
         assert_eq!(response.status(), StatusCode::NOT_FOUND);
     }
+
+    // Deliberate failure to prove CI blocks a merge. Never merge this.
+    #[tokio::test]
+    async fn deliberate_failure_for_ci_proof() {
+        assert_eq!(1 + 1, 3);
+    }
 }

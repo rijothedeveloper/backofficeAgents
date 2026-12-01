@@ -2,7 +2,7 @@
 
 Status of each lesson in docs/lessons.md. Updated when a lesson ends.
 
-**Current lesson:** 3
+**Current lesson:** 4
 
 ## Phase 0: Foundations
 
@@ -10,7 +10,7 @@ Status of each lesson in docs/lessons.md. Updated when a lesson ends.
 |---|--------|--------|-------|
 | 1 | Repository skeleton | Done | Nov 26 to 27, 2026. Local PostgreSQL is 17; host port set by `POSTGRES_HOST_PORT` |
 | 2 | CI with GitHub Actions | Done | Nov 27 to 30, 2026. Ruleset on `main` requires `orchestrator` and `gateway` checks; proof in pull request 4 (closed) |
-| 3 | Terraform: dev project, Cloud Run | Not started | |
+| 3 | Terraform: dev project, Cloud Run | Done | Nov 30 to Dec 1, 2026. Dev environment destroyed and rebuilt with `infra/deploy.sh`: both health checks 200, gateway 403 without a token. Bootstrap root is not rebuilt from empty (ADR-13). Terraform is not yet checked in CI |
 | 4 | Database v1 and row-level security | Not started | |
 | 5 | Tracing across Python and Rust | Not started | |
 

@@ -6,3 +6,11 @@ target/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log

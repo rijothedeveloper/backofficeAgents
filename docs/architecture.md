@@ -188,7 +188,7 @@ These targets are proposals to tune once real numbers exist.
 
 ## Decision records
 
-Twelve architecture decisions are made or proposed so far. Each becomes a short record in the repository's `docs/adr` folder when the project starts.
+Thirteen architecture decisions are made or proposed so far. Each becomes a short record in the repository's `docs/adr` folder when the project starts.
 
 | ID | Decision | Status | Main reason |
 | --- | --- | --- | --- |
@@ -204,6 +204,7 @@ Twelve architecture decisions are made or proposed so far. Each becomes a short 
 | ADR-10 | Google Cloud with Cloud Run, defined entirely in Terraform | Accepted | Matches existing hosting and the platform learning goal |
 | ADR-11 | Plain SQL migrations with dbmate, no ORM | Proposed | Works for both Python and Rust, and keeps row-level security explicit |
 | ADR-12 | Low-risk actions run without approval. Every QuickBooks write needs one | Accepted | Removes friction where a mistake is harmless and reversible |
+| ADR-13 | Two Terraform roots (bootstrap and environment), state in a versioned bucket the bootstrap root creates | Accepted | Rarely changed, protected resources stay apart from what every deploy replaces |
 
 ## Open questions
 

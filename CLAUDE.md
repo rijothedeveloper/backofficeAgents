@@ -65,5 +65,13 @@ Add build, test and run commands here as each service gains them.
   format `uv run ruff format` (CI uses `--check`).
 - Gateway, in `gateway/`: test `cargo test`, lint
   `cargo clippy --all-targets -- -D warnings`, format `cargo fmt` (CI uses `--check`).
+- Infra, from the repository root: deploy dev with `infra/deploy.sh` (builds and
+  pushes both images tagged with the commit, applies `infra/envs/dev`, checks
+  both health paths; add `-auto-approve` to skip the question). Needs docker,
+  terraform and a signed-in gcloud. Format `terraform fmt -recursive infra`,
+  validate `terraform -chdir=infra/envs/dev validate`. Tear down dev with
+  `terraform -chdir=infra/envs/dev destroy -var image_tag=unused`.
+  `infra/bootstrap` (project, state bucket, registry) is applied once and
+  rarely touched, see docs/adr/ADR-13-terraform-roots-and-state.md.
 - CI (`.github/workflows/ci.yml`) runs all six with `--locked`. Both jobs are
   required to merge into `main`. Run them locally before pushing.

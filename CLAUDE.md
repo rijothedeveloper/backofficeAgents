@@ -61,7 +61,12 @@ Add build, test and run commands here as each service gains them.
 - Whole stack: `docker compose up --build --wait` (needs `.env`, see `.env.example`),
   stop with `docker compose down`. Health: `localhost:8000/health` (orchestrator),
   `localhost:8080/health` (gateway).
-- Orchestrator, in `orchestrator/`: test `uv run pytest`, lint `uv run ruff check`,
+- Database, from the repository root: `db/setup-local.sh` migrates the dev and
+  test databases and creates the login users (needs dbmate and the `db`
+  container running). Run it again after adding a migration. New migration:
+  `dbmate -d db/app/migrations new <name>` (or `db/gateway/migrations`).
+- Orchestrator, in `orchestrator/`: test `uv run --env-file ../.env pytest`
+  (the isolation tests need the database set up as above), lint `uv run ruff check`,
   format `uv run ruff format` (CI uses `--check`).
 - Gateway, in `gateway/`: test `cargo test`, lint
   `cargo clippy --all-targets -- -D warnings`, format `cargo fmt` (CI uses `--check`).

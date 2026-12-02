@@ -188,7 +188,7 @@ These targets are proposals to tune once real numbers exist.
 
 ## Decision records
 
-Thirteen architecture decisions are made or proposed so far. Each becomes a short record in the repository's `docs/adr` folder when the project starts.
+Fourteen architecture decisions are made or proposed so far. Each becomes a short record in the repository's `docs/adr` folder when the project starts.
 
 | ID | Decision | Status | Main reason |
 | --- | --- | --- | --- |
@@ -205,6 +205,7 @@ Thirteen architecture decisions are made or proposed so far. Each becomes a shor
 | ADR-11 | Plain SQL migrations with dbmate, no ORM | Proposed | Works for both Python and Rust, and keeps row-level security explicit |
 | ADR-12 | Low-risk actions run without approval. Every QuickBooks write needs one | Accepted | Removes friction where a mistake is harmless and reversible |
 | ADR-13 | Two Terraform roots (bootstrap and environment), state in a versioned bucket the bootstrap root creates | Accepted | Rarely changed, protected resources stay apart from what every deploy replaces |
+| ADR-14 | Services connect as login users that are members of no-login privilege roles. The tenant is a transaction-local setting read by row-level security policies | Accepted | Forgetting to set the tenant returns nothing, and no password is committed |
 
 ## Open questions
 
